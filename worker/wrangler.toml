@@ -5,7 +5,7 @@ workers_dev = true
 
 [vars]
 # Chỉ website này được gọi Worker. Đổi nếu dùng tên miền riêng.
-ALLOWED_ORIGIN = "https://nam161277d-lgtm.github.io"
+ALLOWED_ORIGIN = "https://vaynhanhjapan.pages.dev,https://nam161277d-lgtm.github.io"
 
 # Bí mật KHÔNG ghi ở đây. Đặt bằng:
 #   npx wrangler secret put TELEGRAM_BOT_TOKEN
