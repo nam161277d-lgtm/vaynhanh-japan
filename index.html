@@ -23,50 +23,131 @@
 <meta name="twitter:description" content="Đăng ký vay trực tuyến bằng tiếng Việt. Thủ tục rõ ràng, minh bạch chi phí.">
 <meta name="twitter:image" content="https://vaynhanhjapan.pages.dev/og-banner.jpg">
 <style>
-:root{--navy:#0b2a4a;--teal:#0e9f8a;--teal2:#0b7f6e;--bg:#f4f8fb;--card:#fff;--text:#17263a;--muted:#5b6b7f;--line:#dce7f0;--warn:#fff7e6;--warnline:#f0c36d;--danger:#c0392b}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
-.wrap{max-width:880px;margin:auto;padding:0 18px}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:800;color:var(--navy);font-size:20px}.logo span{color:var(--teal)}
-.hero{background:linear-gradient(135deg,var(--navy),#0d4d66 60%,var(--teal2));color:#fff;padding:56px 0}
-.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.15;margin:0 0 14px}.hero p{opacity:.93;font-size:17px;max-width:640px}
-.rate{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;font-weight:800;font-size:20px;margin:8px 0 22px}
-.btn{display:inline-block;background:var(--teal);color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font:inherit}.btn:hover{background:var(--teal2)}
-.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
-main{padding:34px 0 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(11,42,74,.05);margin-bottom:20px}
-h2{color:var(--navy);margin:0 0 8px;font-size:26px}.sub{color:var(--muted);margin-top:0}
+:root{--navy:#071d36;--navy2:#0b2a4a;--teal:#0e9f8a;--teal2:#0b7f6e;--gold:#ffc107;--bg:#f4f8fb;--card:#fff;--text:#17263a;--muted:#5b6b7f;--line:#dce7f0;--warn:#fff7e6;--warnline:#f0c36d;--danger:#c0392b;--shadow:0 18px 45px rgba(7,29,54,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}.narrow{max-width:880px}
+.topbar{background:var(--navy);color:#cfe0ef;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.topbar strong{color:#fff}
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 0}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--navy2),var(--teal));color:#fff;display:grid;place-items:center;font-weight:900;font-size:24px;box-shadow:var(--shadow)}
+.logo{font-weight:900;color:var(--navy);font-size:22px;line-height:1.1}.logo span{color:var(--teal)}.tagline{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.menu{display:flex;gap:26px;font-weight:650;color:#33475f;font-size:15px}.menu a:hover{color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:13px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font:inherit;box-shadow:0 10px 24px rgba(14,159,138,.28);transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,159,138,.34)}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}.btn.gold{background:linear-gradient(135deg,#ffd54f,var(--gold));color:var(--navy);box-shadow:0 10px 24px rgba(255,193,7,.32)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(14,159,138,.55),transparent 34%),radial-gradient(circle at 10% 90%,rgba(255,193,7,.22),transparent 30%),linear-gradient(135deg,var(--navy),#0d4d66 58%,var(--teal2));color:#fff;padding:78px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:750;letter-spacing:.04em}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.08;margin:20px 0 18px;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{opacity:.93;font-size:18px;max-width:640px;margin:0 0 26px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.hero-note{font-size:13px;color:#dbe7f3;margin-top:16px;max-width:620px}
+.trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.trust{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.dashboard{background:rgba(255,255,255,.97);color:var(--text);border-radius:26px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+.dashboard h3{margin:0;color:var(--navy);font-size:20px}.dash-sub{color:var(--muted);font-size:14px;margin:4px 0 20px}
+.rate-box{background:linear-gradient(135deg,var(--navy2),#0d4d66);color:#fff;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.rate-box .rate{font-size:42px;font-weight:900;color:var(--gold);line-height:1}.rate-box small{opacity:.85}
+.dash-list{list-style:none;padding:0;margin:20px 0}.dash-list li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.dash-list li:last-child{border-bottom:0}.check{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#e6f7f3;color:var(--teal2);display:grid;place-items:center;font-weight:900}
+.stats{margin-top:-42px;position:relative;z-index:5}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.stat strong{display:block;color:var(--navy);font-size:26px;line-height:1.15}.stat span{color:var(--muted);font-size:14px}
+section.block{padding:78px 0}.section-head{max-width:760px;margin-bottom:36px}.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--teal2);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px}h2{color:var(--navy);font-size:clamp(30px,4vw,42px);line-height:1.18;margin:10px 0 12px;letter-spacing:-.015em}.sub{color:var(--muted);margin-top:0;font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.service,.feature{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(7,29,54,.05);transition:transform .2s,box-shadow .2s}.service:hover,.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#e6f7f3,#eef6ff);display:grid;place-items:center;font-size:28px;margin-bottom:16px}.service h3,.feature h3{margin:0 0 8px;color:var(--navy);font-size:20px}.service p,.feature p{color:var(--muted);margin:0}
+.white{background:#fff}.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}.process-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:58px 22px 24px}.process-card:before{counter-increment:step;content:"0" counter(step);position:absolute;top:20px;left:22px;font-weight:900;color:var(--teal);font-size:22px}.process-card h3{margin:0 0 8px;color:var(--navy)}.process-card p{color:var(--muted);margin:0;font-size:15px}
+.commit{background:linear-gradient(135deg,var(--navy),#0d4d66);color:#fff;border-radius:28px;padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:34px;box-shadow:var(--shadow)}.commit h2{color:#fff}.commit p{color:#dbe7f3}.commit ul{list-style:none;padding:0;margin:0}.commit li{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);display:flex;gap:12px}.commit li:last-child{border-bottom:0}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:12px 0}summary{font-weight:800;color:var(--navy);cursor:pointer}details p{color:var(--muted)}
+.cta{background:linear-gradient(135deg,var(--teal2),#0d4d66);color:#fff;border-radius:28px;padding:44px;text-align:center;box-shadow:var(--shadow)}.cta h2{color:#fff}.cta p{color:#e2f2ee;max-width:680px;margin:0 auto 24px}
+main.flow-wrap{padding:56px 0 70px}.flow-title{text-align:center;max-width:720px;margin:0 auto 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);margin-bottom:20px}
 .progress{display:flex;gap:6px;margin:0 0 22px}.progress i{flex:1;height:6px;border-radius:99px;background:var(--line)}.progress i.on{background:var(--teal)}
-.step{display:none}.step.active{display:block}
-label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-input[type=range]{padding:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.result{background:var(--navy);color:#fff;border-radius:16px;padding:20px;margin-top:20px}.result .big{font-size:32px;font-weight:800}
+.step{display:none}.step.active{display:block}.card h2{font-size:28px}
+label{display:block;font-weight:750;margin:16px 0 6px;color:#24384f}input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}input:focus,select:focus,textarea:focus{outline:3px solid rgba(14,159,138,.18);border-color:var(--teal)}
+input[type=range]{padding:0;accent-color:var(--teal)}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.result{background:linear-gradient(135deg,var(--navy2),#0d4d66);color:#fff;border-radius:18px;padding:22px;margin-top:20px}.result .big{font-size:34px;font-weight:900;color:var(--gold)}
 .actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
-.upload{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center}.upload img{max-width:100%;max-height:260px;border-radius:12px;display:none;margin:12px auto 0}
-.camera{position:relative;width:min(100%,380px);aspect-ratio:9/16;margin:18px auto;background:#111;border-radius:20px;overflow:hidden}
+.upload{border:2px dashed #b9cfdf;border-radius:18px;padding:20px;text-align:center;background:#f8fbfd}.upload img{max-width:100%;max-height:260px;border-radius:12px;display:none;margin:12px auto 0}
+.camera{position:relative;width:min(100%,380px);aspect-ratio:9/16;margin:18px auto;background:#111;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .camera video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.oval{position:absolute;inset:11% 16% 24%;border:3px dashed rgba(255,255,255,.9);border-radius:50%;pointer-events:none;transition:border-color .2s}
-.oval.good{border-color:#2ee6a8;border-style:solid}
+.oval{position:absolute;inset:11% 16% 24%;border:3px dashed rgba(255,255,255,.9);border-radius:50%;pointer-events:none;transition:border-color .2s}.oval.good{border-color:#2ee6a8;border-style:solid}
 .cam-status{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;font-size:14px}
-#facePreview{width:min(100%,380px);aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:none;margin:14px auto;background:#111}
-.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:14px;padding:16px 18px}
-.notice{background:#eef6ff;border:1px solid #c9def5;border-radius:12px;padding:12px 14px;font-size:14px}
+#facePreview{width:min(100%,380px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;display:none;margin:14px auto;background:#111}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:16px;padding:16px 18px}
 .error{color:var(--danger);font-weight:700;min-height:24px}.small{font-size:13px;color:var(--muted)}
-.summary{white-space:pre-wrap;background:#f8fbfd;border:1px solid var(--line);border-radius:14px;padding:16px}
-footer{background:var(--navy);color:#dbe7f3;padding:34px 0;font-size:14px}
-@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:20px}}
+.summary{white-space:pre-wrap;background:#f8fbfd;border:1px solid var(--line);border-radius:16px;padding:18px}
+footer{background:var(--navy);color:#cfe0ef;padding:56px 0 34px;font-size:14px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer strong{color:#fff;font-size:18px}footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0;color:#cfe0ef}footer a:hover{color:#fff}.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:920px){.menu{display:none}.hero-grid,.grid2,.commit{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.process{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.row,.process{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.card{padding:22px}.hero{padding:56px 0 72px}.commit,.cta{padding:30px 22px}.topbar .wrap{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="logo">VayNhanh Japan<span>.</span></div><div class="small">Hỗ trợ tiếng Việt tại Nhật</div></div></header>
+<div class="topbar"><div class="wrap"><span><strong>VayNhanh Japan</strong> · Hỗ trợ khách hàng Việt Nam tại Nhật Bản</span><span>Đăng ký trực tuyến · Tư vấn bằng tiếng Việt</span></div></div>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="mark">¥</span><span><span class="logo">VayNhanh <span>Japan</span></span><br><span class="tagline">Tài chính cá nhân tại Nhật</span></span></a>
+  <nav class="menu"><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#cam-ket">Cam kết</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+  <button class="btn" type="button" data-start>Đăng ký vay</button>
+</div></header>
 
-<div class="hero"><div class="wrap">
-  <h1>Vay tiền tại Nhật Bản, đăng ký trực tuyến</h1>
-  <p>Chọn số tiền và thời gian vay, điền thông tin cá nhân, chụp thẻ cư trú hai mặt và quay video khuôn mặt để xác minh.</p>
-  <div class="rate">Lãi suất: 7%/năm</div><br>
-  <button class="btn" id="startBtn" type="button">Vay ngay</button>
-  <p class="small" style="color:#dbe7f3">Đăng ký không đồng nghĩa được phê duyệt. Điều kiện, hạn mức và kết quả thẩm định phụ thuộc vào hồ sơ của bạn.</p>
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">● Dịch vụ tài chính dành cho người Việt tại Nhật</span>
+    <h1>Giải pháp vay tiền <em>minh bạch</em> tại Nhật Bản</h1>
+    <p class="lead">VayNhanh Japan hỗ trợ bạn đăng ký vay trực tuyến bằng tiếng Việt, xem trước khoản trả hằng tháng và gửi hồ sơ xác minh ngay trên điện thoại.</p>
+    <div class="hero-actions">
+      <button class="btn gold" id="startBtn" type="button">Vay ngay →</button>
+      <a class="btn secondary" href="#quy-trinh">Xem quy trình</a>
+    </div>
+    <div class="trust-row"><span class="trust">✓ Lãi suất 7%/năm</span><span class="trust">✓ Không giấu phí</span><span class="trust">✓ Hồ sơ trực tuyến</span><span class="trust">✓ Bảo mật thông tin</span></div>
+    <p class="hero-note">Đăng ký không đồng nghĩa được phê duyệt. Điều kiện, hạn mức và kết quả thẩm định phụ thuộc vào hồ sơ, thu nhập và lịch sử tín dụng của từng khách hàng.</p>
+  </div>
+  <aside class="dashboard" aria-label="Thông tin khoản vay">
+    <h3>Thông tin khoản vay</h3>
+    <p class="dash-sub">Chủ động tính toán trước khi đăng ký</p>
+    <div class="rate-box"><div><small>Lãi suất áp dụng</small><div class="rate">7%</div><small>mỗi năm, dư nợ giảm dần</small></div><div style="font-size:52px">¥</div></div>
+    <ul class="dash-list">
+      <li><span class="check">✓</span><span><strong>Chọn số tiền và thời gian vay</strong><br><span class="small">Xem ngay khoản trả mỗi tháng và tổng số tiền phải trả.</span></span></li>
+      <li><span class="check">✓</span><span><strong>Xác minh danh tính trực tuyến</strong><br><span class="small">Chụp thẻ cư trú hai mặt và quay video khuôn mặt 9:16.</span></span></li>
+      <li><span class="check">✓</span><span><strong>Tiếp nhận hồ sơ nhanh chóng</strong><br><span class="small">Hồ sơ được chuyển tới bộ phận tiếp nhận để kiểm tra.</span></span></li>
+    </ul>
+    <button class="btn" type="button" data-start style="width:100%">Bắt đầu đăng ký</button>
+  </aside>
 </div></div>
 
-<main class="wrap" id="flow" hidden>
+<div class="wrap stats"><div class="stats-grid">
+  <div class="stat reveal"><strong>7%/năm</strong><span>Lãi suất công bố rõ ràng</span></div>
+  <div class="stat reveal"><strong>100% online</strong><span>Đăng ký ngay trên điện thoại</span></div>
+  <div class="stat reveal"><strong>Tiếng Việt</strong><span>Hỗ trợ khách hàng Việt tại Nhật</span></div>
+  <div class="stat reveal"><strong>5 bước</strong><span>Quy trình đăng ký rõ ràng</span></div>
+</div></div>
+
+<section class="block" id="dich-vu"><div class="wrap">
+  <div class="section-head reveal"><span class="kicker">Dịch vụ</span><h2>Giải pháp tài chính cho nhu cầu của bạn</h2><p class="sub">Từ chi tiêu sinh hoạt đến kế hoạch gia đình, VayNhanh Japan giúp bạn tiếp cận nguồn vốn với quy trình dễ hiểu bằng tiếng Việt.</p></div>
+  <div class="grid3">
+    <article class="service reveal"><div class="icon">💴</div><h3>Vay tiêu dùng cá nhân</h3><p>Hỗ trợ nhu cầu chi tiêu, mua sắm và cân đối tài chính hằng tháng tại Nhật Bản.</p></article>
+    <article class="service reveal"><div class="icon">🏠</div><h3>Vay nhu cầu gia đình</h3><p>Chuẩn bị cho các khoản chi quan trọng như nhà ở, học tập hoặc hỗ trợ người thân.</p></article>
+    <article class="service reveal"><div class="icon">🧭</div><h3>Tư vấn hồ sơ vay</h3><p>Hướng dẫn điều kiện, giấy tờ và cách tính khoản trả trước khi bạn quyết định vay.</p></article>
+  </div>
+</div></section>
+
+<section class="block white" id="quy-trinh"><div class="wrap">
+  <div class="section-head center reveal"><span class="kicker">Quy trình</span><h2>Đăng ký đơn giản trong 5 bước</h2><p class="sub">Toàn bộ quá trình thực hiện trực tuyến, không cần đến văn phòng để nộp hồ sơ ban đầu.</p></div>
+  <div class="process">
+    <article class="process-card reveal"><h3>Chọn khoản vay</h3><p>Nhập số tiền, thời gian vay và xem khoản trả hằng tháng.</p></article>
+    <article class="process-card reveal"><h3>Điền thông tin</h3><p>Cung cấp thông tin cá nhân, cư trú, công việc và thu nhập.</p></article>
+    <article class="process-card reveal"><h3>Chụp thẻ cư trú</h3><p>Chụp rõ mặt trước và mặt sau thẻ ngoại kiều của bạn.</p></article>
+    <article class="process-card reveal"><h3>Xác minh khuôn mặt</h3><p>Quay video khuôn mặt trong khung dọc 9:16 theo hướng dẫn.</p></article>
+  </div>
+  <p style="text-align:center;margin-top:26px"><button class="btn" type="button" data-start>Bắt đầu bước 1</button></p>
+</div></section>
+
+<section class="block" id="cam-ket"><div class="wrap">
+  <div class="commit reveal">
+    <div><span class="kicker" style="color:var(--gold)">Cam kết của chúng tôi</span><h2>Minh bạch trong từng khoản vay</h2><p>Khách hàng có quyền biết rõ lãi suất, tổng số tiền phải trả và điều khoản trước khi ký kết. Chúng tôi khuyến khích vay có trách nhiệm, phù hợp với khả năng chi trả.</p><button class="btn gold" type="button" data-start>Đăng ký tư vấn vay</button></div>
+    <ul>
+      <li><span class="check">✓</span><span><strong>Công bố lãi suất rõ ràng</strong><br>Lãi suất 7%/năm được hiển thị ngay từ bước tính khoản vay.</span></li>
+      <li><span class="check">✓</span><span><strong>Xem trước tổng chi phí</strong><br>Biết khoản trả mỗi tháng và tổng số tiền dự kiến phải trả.</span></li>
+      <li><span class="check">✓</span><span><strong>Bảo vệ thông tin khách hàng</strong><br>Hồ sơ chỉ được sử dụng cho mục đích tiếp nhận và thẩm định vay.</span></li>
+      <li><span class="check">✓</span><span><strong>Không cam kết phê duyệt sai sự thật</strong><br>Kết quả cuối cùng phụ thuộc vào quá trình thẩm định hồ sơ.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<main class="wrap narrow flow-wrap" id="flow" hidden><div class="flow-title"><span class="kicker">Đăng ký trực tuyến</span><h2>Hồ sơ vay VayNhanh Japan</h2><p class="sub">Hoàn thành lần lượt các bước dưới đây. Thông tin của bạn được gửi tới bộ phận tiếp nhận sau khi bạn xác nhận.</p></div>
   <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
   <!-- Bước 1: số tiền + tháng vay -->
@@ -156,11 +237,31 @@ footer{background:var(--navy);color:#dbe7f3;padding:34px 0;font-size:14px}
   </section>
 </main>
 
-<footer><div class="wrap">
-  <p><strong>VayNhanh Japan</strong> · [Địa chỉ tại Nhật Bản] · Số đăng ký kinh doanh cho vay / 貸金業登録番号: [bổ sung trước khi hoạt động]</p>
-  <p>Lãi suất 7%/năm trong bản tính là thông tin tham khảo theo dữ liệu chủ website cung cấp; điều khoản cuối cùng theo hợp đồng. Chỉ vay số tiền bạn có khả năng trả đúng hạn.</p>
-</div></footer>
+<section class="block white" id="hoi-dap"><div class="wrap narrow">
+  <div class="section-head reveal"><span class="kicker">Hỏi đáp</span><h2>Câu hỏi thường gặp</h2></div>
+  <details class="reveal"><summary>Người Việt đang sống tại Nhật có đăng ký được không?</summary><p>Bạn có thể đăng ký trực tuyến. Việc phê duyệt phụ thuộc vào tình trạng cư trú, thu nhập, lịch sử tín dụng và kết quả thẩm định.</p></details>
+  <details class="reveal"><summary>Lãi suất 7% được tính như thế nào?</summary><p>Lãi suất 7%/năm, tính theo dư nợ giảm dần. Công cụ trên website cho bạn xem khoản trả mỗi tháng và tổng số tiền dự kiến phải trả.</p></details>
+  <details class="reveal"><summary>Tôi cần chuẩn bị giấy tờ gì?</summary><p>Bạn cần thẻ cư trú còn hiệu lực để chụp hai mặt, thông tin công việc và thu nhập, cùng video khuôn mặt quay trực tiếp trên website.</p></details>
+  <details class="reveal"><summary>Đăng ký xong có chắc chắn được vay không?</summary><p>Không. Đăng ký là bước gửi hồ sơ để thẩm định; kết quả phê duyệt phụ thuộc vào điều kiện của từng khách hàng.</p></details>
+  <details class="reveal"><summary>Thông tin của tôi được sử dụng ra sao?</summary><p>Thông tin, ảnh thẻ cư trú và video khuôn mặt được sử dụng để tiếp nhận, xác minh và thẩm định hồ sơ vay theo xác nhận của bạn khi gửi.</p></details>
+</div></section>
 
+<section class="block"><div class="wrap"><div class="cta reveal">
+  <h2>Sẵn sàng đăng ký khoản vay của bạn?</h2>
+  <p>Chỉ mất vài phút để chọn số tiền vay, điền thông tin và gửi hồ sơ xác minh trực tuyến bằng tiếng Việt.</p>
+  <button class="btn gold" type="button" data-start>Vay ngay với lãi suất 7%/năm</button>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="footer-grid">
+    <div><strong>VayNhanh Japan</strong><p>Dịch vụ tư vấn và đăng ký vay tiền trực tuyến dành cho khách hàng Việt Nam đang sinh sống tại Nhật Bản.</p><p>[Địa chỉ tại Nhật Bản]</p></div>
+    <div><h4>Dịch vụ</h4><a href="#dich-vu">Vay tiêu dùng cá nhân</a><a href="#dich-vu">Vay nhu cầu gia đình</a><a href="#dich-vu">Tư vấn hồ sơ vay</a></div>
+    <div><h4>Hỗ trợ</h4><a href="#quy-trinh">Quy trình đăng ký</a><a href="#hoi-dap">Câu hỏi thường gặp</a><a href="https://vaynhanhjapan.pages.dev/">vaynhanhjapan.pages.dev</a></div>
+  </div>
+  <p>Số đăng ký kinh doanh cho vay / 貸金業登録番号: [bổ sung trước khi hoạt động] · Điện thoại/LINE: [bổ sung]</p>
+  <p>Chỉ vay số tiền bạn có khả năng trả đúng hạn. Trả chậm có thể phát sinh phí và ảnh hưởng lịch sử tín dụng. Điều kiện, hạn mức và lãi suất cuối cùng áp dụng theo hợp đồng.</p>
+  <div class="copyright"><span>© 2026 VayNhanh Japan. Bảo lưu mọi quyền.</span><span>Đăng ký trực tuyến bằng tiếng Việt</span></div>
+</div></footer>
 <script>
 const RATE = 0.07; // 7%/năm
 const API_ENDPOINT = "https://vaynhanh-japan-telegram.nam161277d.workers.dev/submit"; // Điền địa chỉ máy chủ trung gian an toàn tại đây. Tuyệt đối không điền token bí mật vào file này.
@@ -321,6 +422,15 @@ $('submitBtn').addEventListener('click', async () => {
     $('submitError').textContent = 'Gửi hồ sơ thất bại. Vui lòng thử lại hoặc liên hệ trực tiếp.';
   }finally{ $('submitBtn').disabled = false; }
 });
+
+// Hiệu ứng xuất hiện khi cuộn trang
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+document.querySelectorAll('[data-start]').forEach(btn => btn.addEventListener('click', () => {
+  $('flow').hidden = false; showStep(1);
+}));
 </script>
 </body>
 </html>
