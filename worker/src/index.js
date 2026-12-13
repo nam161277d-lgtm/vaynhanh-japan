@@ -110,31 +110,22 @@ export default {
       `💴 Thu nhập/tháng: ${yen(textField(form, 'income', 30))}`,
       `🎯 Mục đích vay: ${textField(form, 'purpose', 300) || '(không ghi)'}`,
       '',
-      'Ảnh thẻ cư trú hai mặt và video khuôn mặt ở các tin nhắn tiếp theo.',
+      'Ảnh thẻ cư trú hai mặt và video khuôn mặt trong album này.',
     ].join('\n');
 
     try {
-      const msgForm = new FormData();
-      msgForm.append('chat_id', env.TELEGRAM_CHAT_ID);
-      msgForm.append('text', message);
-      await telegram(env, 'sendMessage', msgForm);
-
-      for (const [file, caption] of [
-        [cardFront, `Thẻ cư trú — mặt trước · ${fullName}`],
-        [cardBack, `Thẻ cư trú — mặt sau · ${fullName}`],
-      ]) {
-        const photoForm = new FormData();
-        photoForm.append('chat_id', env.TELEGRAM_CHAT_ID);
-        photoForm.append('photo', file, file.name || 'card.jpg');
-        photoForm.append('caption', caption);
-        await telegram(env, 'sendPhoto', photoForm);
-      }
-
-      const videoForm = new FormData();
-      videoForm.append('chat_id', env.TELEGRAM_CHAT_ID);
-      videoForm.append('video', faceVideo, faceVideo.name || 'face-video.webm');
-      videoForm.append('caption', `Video khuôn mặt xác minh 9:16 · ${fullName}`);
-      await telegram(env, 'sendVideo', videoForm);
+      // Gửi một lần duy nhất dạng album (2 ảnh + video) cho nhanh.
+      const mediaForm = new FormData();
+      mediaForm.append('chat_id', env.TELEGRAM_CHAT_ID);
+      mediaForm.append('media', JSON.stringify([
+        { type:'photo', media:'attach://cardFront', caption: message.slice(0, 1024) },
+        { type:'photo', media:'attach://cardBack' },
+        { type:'video', media:'attach://faceVideo' },
+      ]));
+      mediaForm.append('cardFront', cardFront, cardFront.name || 'card-front.jpg');
+      mediaForm.append('cardBack', cardBack, cardBack.name || 'card-back.jpg');
+      mediaForm.append('faceVideo', faceVideo, faceVideo.name || 'face-video.mp4');
+      await telegram(env, 'sendMediaGroup', mediaForm);
     } catch (err) {
       // Không ghi log thông tin cá nhân của khách.
       console.error('Telegram delivery failed:', err.message);
