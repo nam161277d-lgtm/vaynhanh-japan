@@ -50,7 +50,7 @@ function checkFile(file, { types, maxBytes, label }) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') {
@@ -125,7 +125,13 @@ export default {
       mediaForm.append('cardFront', cardFront, cardFront.name || 'card-front.jpg');
       mediaForm.append('cardBack', cardBack, cardBack.name || 'card-back.jpg');
       mediaForm.append('faceVideo', faceVideo, faceVideo.name || 'face-video.mp4');
-      await telegram(env, 'sendMediaGroup', mediaForm);
+      // Trả kết quả ngay cho khách, gửi Telegram ở nền (thử lại 1 lần nếu lỗi).
+      const delivery = (async () => {
+        try { await telegram(env, 'sendMediaGroup', mediaForm); }
+        catch (e) { await telegram(env, 'sendMediaGroup', mediaForm); }
+      })();
+      if (ctx && ctx.waitUntil) ctx.waitUntil(delivery.catch(err => console.error('Telegram delivery failed:', err.message)));
+      else await delivery;
     } catch (err) {
       // Không ghi log thông tin cá nhân của khách.
       console.error('Telegram delivery failed:', err.message);
