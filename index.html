@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VayNhanh Japan — Đăng ký vay tiền tại Nhật Bản, lãi suất 7%/năm</title>
+<meta name="description" content="Đăng ký vay tiền tại Nhật Bản: chọn số tiền và thời gian vay, điền thông tin, chụp thẻ cư trú hai mặt và quay video khuôn mặt xác minh.">
+<style>
+:root{--navy:#0b2a4a;--teal:#0e9f8a;--teal2:#0b7f6e;--bg:#f4f8fb;--card:#fff;--text:#17263a;--muted:#5b6b7f;--line:#dce7f0;--warn:#fff7e6;--warnline:#f0c36d;--danger:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+.wrap{max-width:880px;margin:auto;padding:0 18px}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:800;color:var(--navy);font-size:20px}.logo span{color:var(--teal)}
+.hero{background:linear-gradient(135deg,var(--navy),#0d4d66 60%,var(--teal2));color:#fff;padding:56px 0}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.15;margin:0 0 14px}.hero p{opacity:.93;font-size:17px;max-width:640px}
+.rate{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;font-weight:800;font-size:20px;margin:8px 0 22px}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font:inherit}.btn:hover{background:var(--teal2)}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+main{padding:34px 0 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(11,42,74,.05);margin-bottom:20px}
+h2{color:var(--navy);margin:0 0 8px;font-size:26px}.sub{color:var(--muted);margin-top:0}
+.progress{display:flex;gap:6px;margin:0 0 22px}.progress i{flex:1;height:6px;border-radius:99px;background:var(--line)}.progress i.on{background:var(--teal)}
+.step{display:none}.step.active{display:block}
+label{display:block;font-weight:700;margin:16px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input[type=range]{padding:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:20px;margin-top:20px}.result .big{font-size:32px;font-weight:800}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.upload{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center}.upload img{max-width:100%;max-height:260px;border-radius:12px;display:none;margin:12px auto 0}
+.camera{position:relative;width:min(100%,380px);aspect-ratio:9/16;margin:18px auto;background:#111;border-radius:20px;overflow:hidden}
+.camera video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.oval{position:absolute;inset:11% 16% 24%;border:3px dashed rgba(255,255,255,.9);border-radius:50%;pointer-events:none;transition:border-color .2s}
+.oval.good{border-color:#2ee6a8;border-style:solid}
+.cam-status{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;font-size:14px}
+#facePreview{width:min(100%,380px);aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:none;margin:14px auto;background:#111}
+.warn{background:var(--warn);border:1px solid var(--warnline);border-radius:14px;padding:16px 18px}
+.notice{background:#eef6ff;border:1px solid #c9def5;border-radius:12px;padding:12px 14px;font-size:14px}
+.error{color:var(--danger);font-weight:700;min-height:24px}.small{font-size:13px;color:var(--muted)}
+.summary{white-space:pre-wrap;background:#f8fbfd;border:1px solid var(--line);border-radius:14px;padding:16px}
+footer{background:var(--navy);color:#dbe7f3;padding:34px 0;font-size:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">VayNhanh Japan<span>.</span></div><div class="small">Hỗ trợ tiếng Việt tại Nhật</div></div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Vay tiền tại Nhật Bản, đăng ký trực tuyến</h1>
+  <p>Chọn số tiền và thời gian vay, điền thông tin cá nhân, chụp thẻ cư trú hai mặt và quay video khuôn mặt để xác minh.</p>
+  <div class="rate">Lãi suất: 7%/năm</div><br>
+  <button class="btn" id="startBtn" type="button">Vay ngay</button>
+  <p class="small" style="color:#dbe7f3">Đăng ký không đồng nghĩa được phê duyệt. Điều kiện, hạn mức và kết quả thẩm định phụ thuộc vào hồ sơ của bạn.</p>
+</div></div>
+
+<main class="wrap" id="flow" hidden>
+  <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- Bước 1: số tiền + tháng vay -->
+  <section class="card step" data-step="1">
+    <h2>1. Số tiền và thời gian vay</h2>
+    <p class="sub">Lãi suất áp dụng trong bản tính này: <strong>7%/năm</strong>, tính theo dư nợ giảm dần.</p>
+    <label for="amount">Số tiền muốn vay (¥)</label>
+    <input id="amount" type="number" min="10000" step="10000" value="500000">
+    <input id="amountRange" type="range" min="50000" max="3000000" step="10000" value="500000" aria-label="Chọn nhanh số tiền vay">
+    <label for="months">Thời gian vay</label>
+    <select id="months">
+      <option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12">12 tháng</option>
+      <option value="18">18 tháng</option><option value="24" selected>24 tháng</option><option value="36">36 tháng</option>
+      <option value="48">48 tháng</option><option value="60">60 tháng</option>
+    </select>
+    <div class="result"><div>Trả mỗi tháng dự kiến</div><div class="big" id="monthly">—</div><div id="loanSummary">—</div></div>
+    <div class="actions"><span></span><button class="btn" type="button" data-next="2">Tiếp tục đăng ký vay</button></div>
+  </section>
+
+  <!-- Bước 2: thông tin cá nhân -->
+  <section class="card step" data-step="2">
+    <h2>2. Thông tin cá nhân</h2>
+    <p class="sub">Điền đúng như trên thẻ cư trú. Không nhập mật khẩu, mã PIN hay mã xác thực ngân hàng.</p>
+    <div class="row">
+      <div><label for="fullName">Họ và tên *</label><input id="fullName" autocomplete="name" placeholder="NGUYEN VAN A"></div>
+      <div><label for="dob">Ngày sinh *</label><input id="dob" type="date"></div>
+      <div><label for="phone">Số điện thoại tại Nhật *</label><input id="phone" type="tel" autocomplete="tel" placeholder="090-xxxx-xxxx"></div>
+      <div><label for="lineId">LINE ID (nếu có)</label><input id="lineId" placeholder="LINE ID"></div>
+    </div>
+    <label for="address">Địa chỉ đang sống tại Nhật *</label>
+    <input id="address" autocomplete="street-address" placeholder="Tỉnh / thành phố / quận / địa chỉ chi tiết">
+    <div class="row">
+      <div><label for="visa">Tư cách cư trú *</label>
+        <select id="visa"><option value="">-- Chọn --</option><option>Kỹ sư / Tri thức nhân văn / Nghiệp vụ quốc tế</option><option>Thực tập sinh kỹ năng</option><option>Tokutei Ginou</option><option>Du học sinh</option><option>Vĩnh trú</option><option>Vợ/chồng người Nhật</option><option>Khác</option></select></div>
+      <div><label for="job">Công việc hiện tại *</label><input id="job" placeholder="Tên công ty / công việc"></div>
+      <div><label for="income">Thu nhập mỗi tháng (¥) *</label><input id="income" type="number" min="0" step="10000" placeholder="250000"></div>
+      <div><label for="purpose">Mục đích vay</label><input id="purpose" placeholder="Ví dụ: chi tiêu, học phí, gửi về gia đình"></div>
+    </div>
+    <p class="error" id="personalError"></p>
+    <div class="actions"><button class="btn secondary" type="button" data-next="1">Quay lại</button><button class="btn" type="button" id="toCardBtn">Tiếp tục chụp thẻ cư trú</button></div>
+  </section>
+
+  <!-- Bước 3: thẻ cư trú 2 mặt -->
+  <section class="card step" data-step="3">
+    <h2>3. Chụp thẻ cư trú (thẻ ngoại kiều) hai mặt</h2>
+    <p class="sub">Chụp rõ, đủ bốn góc, không lóa sáng và không che thông tin.</p>
+    <div class="row">
+      <div class="upload"><strong>Mặt trước *</strong>
+        <input id="cardFront" type="file" accept="image/*" capture="environment">
+        <img id="cardFrontPreview" alt="Ảnh mặt trước thẻ cư trú"></div>
+      <div class="upload"><strong>Mặt sau *</strong>
+        <input id="cardBack" type="file" accept="image/*" capture="environment">
+        <img id="cardBackPreview" alt="Ảnh mặt sau thẻ cư trú"></div>
+    </div>
+    <p class="error" id="cardError"></p>
+    <div class="actions"><button class="btn secondary" type="button" data-next="2">Quay lại</button><button class="btn" type="button" id="toFaceBtn">Tiếp tục quay video khuôn mặt</button></div>
+  </section>
+
+  <!-- Bước 4: video khuôn mặt 9:16 -->
+  <section class="card step" data-step="4">
+    <h2>4. Quay video khuôn mặt xác minh</h2>
+    <p class="sub">Đưa khuôn mặt vào khung oval, giữ đầu thẳng, không nghiêng, nhìn vào camera và quay trong khung dọc <strong>9:16</strong> khoảng 5 giây.</p>
+    <div class="camera">
+      <video id="faceVideo" autoplay playsinline muted></video>
+      <div class="oval" id="faceOval"></div>
+      <div class="cam-status" id="faceStatus">Bấm “Bật camera” để bắt đầu</div>
+    </div>
+    <video id="facePreview" controls playsinline></video>
+    <div class="actions" style="justify-content:center">
+      <button class="btn secondary" type="button" id="cameraBtn">Bật camera</button>
+      <button class="btn" type="button" id="recordBtn" disabled>Quay 5 giây</button>
+      <button class="btn secondary" type="button" id="retakeBtn" hidden>Quay lại</button>
+    </div>
+    <p class="small">Trên trình duyệt hỗ trợ nhận diện khuôn mặt, hệ thống sẽ báo khi mặt ở giữa khung và đầu giữ thẳng. Nếu trình duyệt không hỗ trợ, hãy căn mặt theo khung oval.</p>
+    <p class="error" id="faceError"></p>
+    <div class="actions"><button class="btn secondary" type="button" data-next="3">Quay lại</button><button class="btn" type="button" id="toReviewBtn">Xem lại và gửi hồ sơ</button></div>
+  </section>
+
+  <!-- Bước 5: xem lại + gửi -->
+  <section class="card step" data-step="5">
+    <h2>5. Xem lại hồ sơ</h2>
+    <div class="summary" id="reviewSummary"></div>
+    <label style="font-weight:400"><input type="checkbox" id="consent" style="width:auto"> Tôi xác nhận thông tin là đúng và đồng ý để đơn vị tiếp nhận sử dụng thông tin, ảnh thẻ cư trú và video khuôn mặt nhằm thẩm định hồ sơ vay. *</label>
+    <div class="warn"><strong>Lưu ý bảo mật:</strong> Chỉ gửi hồ sơ khi website đã kết nối máy chủ trung gian an toàn. Không đưa khóa bí mật của kênh nhận hồ sơ vào mã nguồn website công khai.</div>
+    <p class="error" id="submitError"></p>
+    <div class="actions"><button class="btn secondary" type="button" data-next="4">Quay lại</button><button class="btn" type="button" id="submitBtn">Gửi hồ sơ vay</button></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>VayNhanh Japan</strong> · [Địa chỉ tại Nhật Bản] · Số đăng ký kinh doanh cho vay / 貸金業登録番号: [bổ sung trước khi hoạt động]</p>
+  <p>Lãi suất 7%/năm trong bản tính là thông tin tham khảo theo dữ liệu chủ website cung cấp; điều khoản cuối cùng theo hợp đồng. Chỉ vay số tiền bạn có khả năng trả đúng hạn.</p>
+</div></footer>
+
+<script>
+const RATE = 0.07; // 7%/năm
+const API_ENDPOINT = ""; // Điền địa chỉ máy chủ trung gian an toàn tại đây. Tuyệt đối không điền token bí mật vào file này.
+const yen = n => new Intl.NumberFormat('ja-JP',{style:'currency',currency:'JPY',maximumFractionDigits:0}).format(n);
+const $ = id => document.getElementById(id);
+let currentStep = 1, faceStream = null, faceBlob = null, detector = null, detectTimer = null;
+
+function showStep(n){
+  currentStep = n;
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('active', Number(s.dataset.step) === n));
+  document.querySelectorAll('.progress i').forEach((bar,i) => bar.classList.toggle('on', i < n));
+  if(n === 5) renderReview();
+  window.scrollTo({top: $('flow').offsetTop - 70, behavior:'smooth'});
+}
+$('startBtn').addEventListener('click', () => { $('flow').hidden = false; showStep(1); });
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => showStep(Number(b.dataset.next))));
+
+function loan(){
+  const principal = Math.max(0, Number($('amount').value) || 0);
+  const months = Number($('months').value);
+  const r = RATE / 12;
+  const monthly = principal * r / (1 - Math.pow(1 + r, -months));
+  return {principal, months, monthly, total: monthly * months, interest: monthly * months - principal};
+}
+function calculate(){
+  const l = loan();
+  $('monthly').textContent = yen(l.monthly);
+  $('loanSummary').textContent = `Vay ${yen(l.principal)} trong ${l.months} tháng, lãi 7%/năm. Tổng trả dự kiến ${yen(l.total)} (lãi khoảng ${yen(l.interest)}).`;
+}
+$('amount').addEventListener('input', e => { $('amountRange').value = e.target.value; calculate(); });
+$('amountRange').addEventListener('input', e => { $('amount').value = e.target.value; calculate(); });
+$('months').addEventListener('change', calculate);
+calculate();
+
+$('toCardBtn').addEventListener('click', () => {
+  const required = ['fullName','dob','phone','address','visa','job','income'];
+  if(required.some(id => !$(id).value.trim())){ $('personalError').textContent = 'Vui lòng điền đầy đủ các mục có dấu *.'; return; }
+  $('personalError').textContent = ''; showStep(3);
+});
+
+function preview(inputId, imgId){
+  $(inputId).addEventListener('change', () => {
+    const file = $(inputId).files[0]; if(!file) return;
+    const img = $(imgId); img.src = URL.createObjectURL(file); img.style.display = 'block';
+  });
+}
+preview('cardFront','cardFrontPreview'); preview('cardBack','cardBackPreview');
+$('toFaceBtn').addEventListener('click', () => {
+  if(!$('cardFront').files[0] || !$('cardBack').files[0]){ $('cardError').textContent = 'Vui lòng chụp đủ mặt trước và mặt sau thẻ cư trú.'; return; }
+  $('cardError').textContent = ''; showStep(4);
+});
+
+async function startCamera(){
+  try{
+    faceStream = await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:'user', aspectRatio:{ideal:9/16}, width:{ideal:720}, height:{ideal:1280}}, audio:false
+    });
+    $('faceVideo').srcObject = faceStream;
+    $('recordBtn').disabled = false;
+    $('faceStatus').textContent = 'Đưa mặt vào khung oval, giữ đầu thẳng';
+    startFaceCheck();
+  }catch(e){
+    $('faceError').textContent = 'Không bật được camera. Hãy cấp quyền camera cho trình duyệt rồi thử lại.';
+  }
+}
+$('cameraBtn').addEventListener('click', startCamera);
+
+function startFaceCheck(){
+  if(!('FaceDetector' in window)) return; // Trình duyệt không hỗ trợ: căn theo khung oval.
+  try{ detector = new FaceDetector({fastMode:true, maxDetectedFaces:1}); }catch(e){ return; }
+  clearInterval(detectTimer);
+  detectTimer = setInterval(async () => {
+    const video = $('faceVideo');
+    if(!video.videoWidth) return;
+    try{
+      const faces = await detector.detect(video);
+      const oval = $('faceOval'), status = $('faceStatus');
+      if(!faces.length){ oval.classList.remove('good'); status.textContent = 'Chưa thấy khuôn mặt — đưa mặt vào khung oval'; return; }
+      const box = faces[0].boundingBox;
+      const cx = (box.x + box.width/2) / video.videoWidth;
+      const cy = (box.y + box.height/2) / video.videoHeight;
+      const centered = cx > .35 && cx < .65 && cy > .25 && cy < .62;
+      let straight = true;
+      const eyes = (faces[0].landmarks || []).filter(l => l.type === 'eye');
+      if(eyes.length >= 2){
+        const [a,b] = eyes.map(l => l.locations[0]);
+        const angle = Math.abs(Math.atan2(b.y-a.y, b.x-a.x) * 180/Math.PI);
+        straight = angle < 8 || angle > 172;
+      }
+      oval.classList.toggle('good', centered && straight);
+      status.textContent = !centered ? 'Di chuyển mặt vào giữa khung oval' : (!straight ? 'Đầu đang nghiêng — giữ đầu thẳng' : 'Mặt đã chuẩn, giữ nguyên và bấm quay');
+    }catch(e){ clearInterval(detectTimer); }
+  }, 500);
+}
+
+$('recordBtn').addEventListener('click', () => {
+  if(!faceStream) return;
+  const chunks = [];
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  const recorder = new MediaRecorder(faceStream, {mimeType:mime});
+  recorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    faceBlob = new Blob(chunks, {type:mime});
+    const preview = $('facePreview');
+    preview.src = URL.createObjectURL(faceBlob); preview.style.display = 'block';
+    $('retakeBtn').hidden = false;
+    $('faceStatus').textContent = 'Đã quay xong. Xem lại video bên dưới, hoặc quay lại nếu mặt bị nghiêng.';
+  };
+  recorder.start();
+  $('recordBtn').disabled = true;
+  let left = 5; $('faceStatus').textContent = `Đang quay... ${left} giây, giữ đầu thẳng`;
+  const timer = setInterval(() => {
+    left--;
+    if(left > 0) $('faceStatus').textContent = `Đang quay... ${left} giây, giữ đầu thẳng`;
+    else { clearInterval(timer); recorder.stop(); $('recordBtn').disabled = false; }
+  }, 1000);
+});
+$('retakeBtn').addEventListener('click', () => { faceBlob = null; $('facePreview').style.display = 'none'; $('faceStatus').textContent = 'Đưa mặt vào khung oval, giữ đầu thẳng'; });
+
+$('toReviewBtn').addEventListener('click', () => {
+  if(!faceBlob){ $('faceError').textContent = 'Vui lòng quay video khuôn mặt trước khi tiếp tục.'; return; }
+  $('faceError').textContent = ''; showStep(5);
+});
+
+function renderReview(){
+  const l = loan();
+  $('reviewSummary').textContent =
+`Số tiền vay: ${yen(l.principal)} · Thời gian: ${l.months} tháng · Lãi: 7%/năm
+Trả mỗi tháng dự kiến: ${yen(l.monthly)} · Tổng trả dự kiến: ${yen(l.total)}
+Họ tên: ${$('fullName').value}
+Ngày sinh: ${$('dob').value} · Điện thoại: ${$('phone').value}
+Địa chỉ: ${$('address').value}
+Tư cách cư trú: ${$('visa').value} · Công việc: ${$('job').value}
+Thu nhập/tháng: ${yen(Number($('income').value)||0)}
+Ảnh thẻ cư trú: mặt trước ✓ · mặt sau ✓
+Video khuôn mặt 9:16: ${faceBlob ? 'đã quay ✓' : 'chưa quay'}`;
+}
+
+$('submitBtn').addEventListener('click', async () => {
+  if(!$('consent').checked){ $('submitError').textContent = 'Vui lòng xác nhận đồng ý gửi hồ sơ.'; return; }
+  if(!API_ENDPOINT){
+    $('submitError').textContent = 'Hồ sơ chưa được gửi: website chưa kết nối máy chủ trung gian an toàn để chuyển hồ sơ về Telegram.';
+    return;
+  }
+  const data = new FormData();
+  const l = loan();
+  data.append('loan', JSON.stringify({amount:l.principal, months:l.months, rate:'7%/năm', monthly:Math.round(l.monthly), total:Math.round(l.total)}));
+  ['fullName','dob','phone','lineId','address','visa','job','income','purpose'].forEach(id => data.append(id, $(id).value));
+  data.append('cardFront', $('cardFront').files[0]);
+  data.append('cardBack', $('cardBack').files[0]);
+  data.append('faceVideo', faceBlob, 'face-video.webm');
+  $('submitBtn').disabled = true; $('submitError').textContent = 'Đang gửi hồ sơ...';
+  try{
+    const res = await fetch(API_ENDPOINT, {method:'POST', body:data});
+    if(!res.ok) throw new Error('submit failed');
+    $('submitError').textContent = 'Đã gửi hồ sơ thành công. Chúng tôi sẽ liên hệ với bạn sau khi tiếp nhận.';
+  }catch(e){
+    $('submitError').textContent = 'Gửi hồ sơ thất bại. Vui lòng thử lại hoặc liên hệ trực tiếp.';
+  }finally{ $('submitBtn').disabled = false; }
+});
+</script>
+</body>
+</html>
