@@ -62,17 +62,17 @@ input[type=range]{padding:0;accent-color:var(--teal)}.row{display:grid;grid-temp
 .actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
 .upload{border:2px dashed #b9cfdf;border-radius:18px;padding:20px;text-align:center;background:#f8fbfd}.upload img{max-width:100%;max-height:260px;border-radius:12px;display:none;margin:12px auto 0}
 .camera{position:relative;width:min(100%,380px);aspect-ratio:9/16;margin:18px auto;background:#111;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
-.camera video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.oval{position:absolute;inset:11% 16% 24%;border:3px dashed rgba(255,255,255,.9);border-radius:50%;pointer-events:none;transition:border-color .2s}.oval.good{border-color:#2ee6a8;border-style:solid}
-.cam-status{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;font-size:14px}
-#facePreview{width:min(100%,380px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;display:none;margin:14px auto;background:#111}
+.camera video{display:none}.camera canvas{width:100%;height:100%;display:block;background:#0b2a4a}
+.oval{position:absolute;inset:16% 21% 30%;border:3px dashed rgba(255,255,255,.9);border-radius:50%;pointer-events:none;transition:border-color .2s}.oval.good{border-color:#2ee6a8;border-style:solid}
+.scan-steps{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:center;gap:8px}.scan-steps i{width:34px;height:5px;border-radius:99px;background:rgba(255,255,255,.35)}.scan-steps i.on{background:#2ee6a8}.cam-status{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;border-radius:12px;padding:10px 12px;text-align:center;font-weight:700;font-size:14px}
+#facePreview{width:min(100%,380px);aspect-ratio:9/16;object-fit:contain;border-radius:22px;display:none;margin:14px auto;background:#111}
 .warn{background:var(--warn);border:1px solid var(--warnline);border-radius:16px;padding:16px 18px}
 .error{color:var(--danger);font-weight:700;min-height:24px}.small{font-size:13px;color:var(--muted)}
 .summary{white-space:pre-wrap;background:#f8fbfd;border:1px solid var(--line);border-radius:16px;padding:18px}
 footer{background:var(--navy);color:#cfe0ef;padding:56px 0 34px;font-size:14px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer strong{color:#fff;font-size:18px}footer h4{color:#fff;margin:0 0 12px}footer a{display:block;padding:4px 0;color:#cfe0ef}footer a:hover{color:#fff}.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:920px){.menu{display:none}.hero-grid,.grid2,.commit{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.process{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.row,.process{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.card{padding:22px}.hero{padding:56px 0 72px}.commit,.cta{padding:30px 22px}.topbar .wrap{justify-content:center;text-align:center}}
+@media(max-width:640px){.tagline{display:none}.logo{font-size:19px}.mark{width:40px;height:40px}.nav .btn{padding:10px 16px;white-space:nowrap}.row,.process{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.card{padding:22px}.hero{padding:56px 0 72px}.commit,.cta{padding:30px 22px}.topbar .wrap{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -209,19 +209,21 @@ footer{background:var(--navy);color:#cfe0ef;padding:56px 0 34px;font-size:14px}.
   <!-- Bước 4: video khuôn mặt 9:16 -->
   <section class="card step" data-step="4">
     <h2>4. Quay video khuôn mặt xác minh</h2>
-    <p class="sub">Đưa khuôn mặt vào khung oval, giữ đầu thẳng, không nghiêng, nhìn vào camera và quay trong khung dọc <strong>9:16</strong> khoảng 5 giây.</p>
+    <p class="sub">Giống xác minh ngân hàng: đưa khuôn mặt vào khung oval, giữ điện thoại cách mặt khoảng 30–40 cm. Hệ thống sẽ hướng dẫn lần lượt <strong>nhìn thẳng → quay mặt sang trái → quay mặt sang phải</strong> và tự lưu video chuẩn dọc <strong>720×1280 (9:16)</strong>.</p>
     <div class="camera">
       <video id="faceVideo" autoplay playsinline muted></video>
+      <canvas id="faceCanvas" width="720" height="1280"></canvas>
+      <div class="scan-steps" id="scanSteps"><i></i><i></i><i></i></div>
       <div class="oval" id="faceOval"></div>
-      <div class="cam-status" id="faceStatus">Bấm “Bật camera” để bắt đầu</div>
+      <div class="cam-status" id="faceStatus">Bấm “Bật camera” để bắt đầu quét khuôn mặt</div>
     </div>
     <video id="facePreview" controls playsinline></video>
     <div class="actions" style="justify-content:center">
       <button class="btn secondary" type="button" id="cameraBtn">Bật camera</button>
-      <button class="btn" type="button" id="recordBtn" disabled>Quay 5 giây</button>
+      <button class="btn" type="button" id="recordBtn" disabled>Bắt đầu quét khuôn mặt</button>
       <button class="btn secondary" type="button" id="retakeBtn" hidden>Quay lại</button>
     </div>
-    <p class="small">Trên trình duyệt hỗ trợ nhận diện khuôn mặt, hệ thống sẽ báo khi mặt ở giữa khung và đầu giữ thẳng. Nếu trình duyệt không hỗ trợ, hãy căn mặt theo khung oval.</p>
+    <p class="small">Hãy ngồi nơi đủ sáng, tháo khẩu trang và kính râm, giữ khuôn mặt trọn trong khung oval. Nếu mặt quá to, hãy đưa điện thoại ra xa hơn.</p>
     <p class="error" id="faceError"></p>
     <div class="actions"><button class="btn secondary" type="button" data-next="3">Quay lại</button><button class="btn" type="button" id="toReviewBtn">Xem lại và gửi hồ sơ</button></div>
   </section>
@@ -314,14 +316,83 @@ $('toFaceBtn').addEventListener('click', () => {
   $('cardError').textContent = ''; showStep(4);
 });
 
+let faceLandmarker = null, faceMetrics = null, drawing = false, scanning = false;
+
+function drawFaceFrame(){
+  const video = $('faceVideo'), canvas = $('faceCanvas'), ctx = canvas.getContext('2d');
+  if(video.readyState >= 2 && video.videoWidth){
+    const W = canvas.width, H = canvas.height, vw = video.videoWidth, vh = video.videoHeight;
+    // Nền mờ lấp đầy khung 9:16, hình chính giữ nguyên tỉ lệ (không phóng to/cắt mặt)
+    const cover = Math.max(W/vw, H/vh);
+    ctx.save();
+    ctx.filter = 'blur(28px) brightness(.65)';
+    ctx.translate(W,0); ctx.scale(-1,1);
+    ctx.drawImage(video, (W-vw*cover)/2, (H-vh*cover)/2, vw*cover, vh*cover);
+    ctx.restore();
+    const fit = Math.min(W/vw, H/vh);
+    const dw = vw*fit, dh = vh*fit;
+    ctx.save();
+    ctx.translate(W,0); ctx.scale(-1,1);
+    ctx.drawImage(video, (W-dw)/2, (H-dh)/2, dw, dh);
+    ctx.restore();
+  }
+  if(drawing) requestAnimationFrame(drawFaceFrame);
+}
+
+async function loadFaceLandmarker(){
+  try{
+    const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+    const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+    faceLandmarker = await vision.FaceLandmarker.createFromOptions(fileset, {
+      baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', delegate:'GPU'},
+      runningMode:'VIDEO', numFaces:1
+    });
+  }catch(e){ faceLandmarker = null; }
+}
+
+function measureFace(){
+  const video = $('faceVideo');
+  if(!faceLandmarker || !video.videoWidth) return null;
+  try{
+    const result = faceLandmarker.detectForVideo(video, performance.now());
+    const lm = result.faceLandmarks && result.faceLandmarks[0];
+    if(!lm) return null;
+    const nose = lm[1], leftEye = lm[33], rightEye = lm[263], chin = lm[152], forehead = lm[10];
+    const eyeCx = (leftEye.x + rightEye.x)/2, eyeCy = (leftEye.y + rightEye.y)/2;
+    const faceW = Math.abs(rightEye.x - leftEye.x) * 2.2;
+    const yaw = (nose.x - eyeCx) / Math.max(faceW, .01);       // âm/dương khi quay mặt
+    const roll = Math.atan2(rightEye.y-leftEye.y, rightEye.x-leftEye.x) * 180/Math.PI;
+    const cx = eyeCx, cy = (forehead.y + chin.y)/2;
+    const size = chin.y - forehead.y;
+    return {yaw, roll, cx, cy, size};
+  }catch(e){ return null; }
+}
+
+function faceGuidance(m){
+  if(!m) return {ok:false, text:'Đưa khuôn mặt vào khung oval'};
+  if(m.size > .62) return {ok:false, text:'Mặt quá gần — đưa điện thoại ra xa hơn'};
+  if(m.size < .28) return {ok:false, text:'Mặt quá xa — đưa điện thoại lại gần hơn'};
+  if(m.cx < .36 || m.cx > .64 || m.cy < .30 || m.cy > .62) return {ok:false, text:'Di chuyển mặt vào giữa khung oval'};
+  if(Math.abs(m.roll) > 10 && Math.abs(m.roll) < 170) return {ok:false, text:'Đầu đang nghiêng — giữ đầu thẳng'};
+  return {ok:true, text:'Mặt đã chuẩn, giữ nguyên'};
+}
+
 async function startCamera(){
   try{
     faceStream = await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:'user', aspectRatio:{ideal:9/16}, width:{ideal:720}, height:{ideal:1280}}, audio:false
+      video:{facingMode:'user', width:{ideal:960}, height:{ideal:1280}, aspectRatio:{ideal:3/4}}, audio:false
     });
+    const track = faceStream.getVideoTracks()[0];
+    try{ await track.applyConstraints({advanced:[{zoom:1}]}); }catch(e){}
     $('faceVideo').srcObject = faceStream;
+    await $('faceVideo').play();
+    drawing = true; drawFaceFrame();
+    $('faceStatus').textContent = 'Đang tải bộ quét khuôn mặt...';
+    await loadFaceLandmarker();
     $('recordBtn').disabled = false;
-    $('faceStatus').textContent = 'Đưa mặt vào khung oval, giữ đầu thẳng';
+    $('faceStatus').textContent = faceLandmarker
+      ? 'Đưa mặt vào khung oval, rồi bấm “Bắt đầu quét khuôn mặt”'
+      : 'Đưa mặt vào khung oval, rồi bấm “Bắt đầu quét khuôn mặt”';
     startFaceCheck();
   }catch(e){
     $('faceError').textContent = 'Không bật được camera. Hãy cấp quyền camera cho trình duyệt rồi thử lại.';
@@ -330,56 +401,76 @@ async function startCamera(){
 $('cameraBtn').addEventListener('click', startCamera);
 
 function startFaceCheck(){
-  if(!('FaceDetector' in window)) return; // Trình duyệt không hỗ trợ: căn theo khung oval.
-  try{ detector = new FaceDetector({fastMode:true, maxDetectedFaces:1}); }catch(e){ return; }
   clearInterval(detectTimer);
-  detectTimer = setInterval(async () => {
-    const video = $('faceVideo');
-    if(!video.videoWidth) return;
-    try{
-      const faces = await detector.detect(video);
-      const oval = $('faceOval'), status = $('faceStatus');
-      if(!faces.length){ oval.classList.remove('good'); status.textContent = 'Chưa thấy khuôn mặt — đưa mặt vào khung oval'; return; }
-      const box = faces[0].boundingBox;
-      const cx = (box.x + box.width/2) / video.videoWidth;
-      const cy = (box.y + box.height/2) / video.videoHeight;
-      const centered = cx > .35 && cx < .65 && cy > .25 && cy < .62;
-      let straight = true;
-      const eyes = (faces[0].landmarks || []).filter(l => l.type === 'eye');
-      if(eyes.length >= 2){
-        const [a,b] = eyes.map(l => l.locations[0]);
-        const angle = Math.abs(Math.atan2(b.y-a.y, b.x-a.x) * 180/Math.PI);
-        straight = angle < 8 || angle > 172;
-      }
-      oval.classList.toggle('good', centered && straight);
-      status.textContent = !centered ? 'Di chuyển mặt vào giữa khung oval' : (!straight ? 'Đầu đang nghiêng — giữ đầu thẳng' : 'Mặt đã chuẩn, giữ nguyên và bấm quay');
-    }catch(e){ clearInterval(detectTimer); }
-  }, 500);
+  detectTimer = setInterval(() => {
+    if(scanning) return;
+    faceMetrics = measureFace();
+    const g = faceGuidance(faceMetrics);
+    $('faceOval').classList.toggle('good', g.ok);
+    if(faceStream) $('faceStatus').textContent = g.text;
+  }, 220);
 }
 
-$('recordBtn').addEventListener('click', () => {
-  if(!faceStream) return;
-  const chunks = [];
-  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-  const recorder = new MediaRecorder(faceStream, {mimeType:mime});
-  recorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
-  recorder.onstop = () => {
-    faceBlob = new Blob(chunks, {type:mime});
-    const preview = $('facePreview');
-    preview.src = URL.createObjectURL(faceBlob); preview.style.display = 'block';
-    $('retakeBtn').hidden = false;
-    $('faceStatus').textContent = 'Đã quay xong. Xem lại video bên dưới, hoặc quay lại nếu mặt bị nghiêng.';
-  };
-  recorder.start();
+function setScanStep(n){
+  document.querySelectorAll('#scanSteps i').forEach((bar,i) => bar.classList.toggle('on', i < n));
+}
+
+$('recordBtn').addEventListener('click', async () => {
+  if(!faceStream || scanning) return;
+  scanning = true;
   $('recordBtn').disabled = true;
-  let left = 5; $('faceStatus').textContent = `Đang quay... ${left} giây, giữ đầu thẳng`;
-  const timer = setInterval(() => {
-    left--;
-    if(left > 0) $('faceStatus').textContent = `Đang quay... ${left} giây, giữ đầu thẳng`;
-    else { clearInterval(timer); recorder.stop(); $('recordBtn').disabled = false; }
-  }, 1000);
+  $('faceError').textContent = '';
+  const canvasStream = $('faceCanvas').captureStream(30);
+  const mime = ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']
+    .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+  const chunks = [];
+  const recorder = new MediaRecorder(canvasStream, mime ? {mimeType:mime, videoBitsPerSecond:2500000} : undefined);
+  recorder.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(resolve => recorder.onstop = resolve);
+  recorder.start(250);
+
+  const steps = [
+    {label:'Bước 1/3: Nhìn thẳng vào camera', test:m => Math.abs(m.yaw) < .16},
+    {label:'Bước 2/3: Từ từ quay mặt sang trái', test:m => m.yaw < -.22},
+    {label:'Bước 3/3: Từ từ quay mặt sang phải', test:m => m.yaw > .22}
+  ];
+  const started = Date.now();
+  if(faceLandmarker){
+    for(let i=0;i<steps.length;i++){
+      setScanStep(i);
+      $('faceStatus').textContent = steps[i].label;
+      let hold = 0;
+      while(hold < 3 && Date.now()-started < 20000){
+        await new Promise(r => setTimeout(r, 220));
+        faceMetrics = measureFace();
+        const g = faceGuidance(faceMetrics);
+        $('faceOval').classList.toggle('good', g.ok);
+        if(!g.ok){ $('faceStatus').textContent = g.text; hold = 0; continue; }
+        $('faceStatus').textContent = steps[i].label;
+        hold = steps[i].test(faceMetrics) ? hold+1 : 0;
+      }
+      setScanStep(i+1);
+    }
+  }else{
+    for(let i=0;i<steps.length;i++){
+      setScanStep(i);
+      $('faceStatus').textContent = steps[i].label;
+      await new Promise(r => setTimeout(r, 2200));
+      setScanStep(i+1);
+    }
+  }
+  recorder.stop();
+  await stopped;
+  faceBlob = new Blob(chunks, {type: recorder.mimeType || mime || 'video/webm'});
+  const preview = $('facePreview');
+  preview.src = URL.createObjectURL(faceBlob); preview.style.display = 'block';
+  $('retakeBtn').hidden = false;
+  $('faceStatus').textContent = 'Quét khuôn mặt hoàn tất. Xem lại video bên dưới.';
+  $('faceOval').classList.add('good');
+  scanning = false;
+  $('recordBtn').disabled = false;
 });
-$('retakeBtn').addEventListener('click', () => { faceBlob = null; $('facePreview').style.display = 'none'; $('faceStatus').textContent = 'Đưa mặt vào khung oval, giữ đầu thẳng'; });
+$('retakeBtn').addEventListener('click', () => { faceBlob = null; $('facePreview').style.display = 'none'; setScanStep(0); $('faceStatus').textContent = 'Đưa mặt vào khung oval, rồi bấm “Bắt đầu quét khuôn mặt”'; });
 
 $('toReviewBtn').addEventListener('click', () => {
   if(!faceBlob){ $('faceError').textContent = 'Vui lòng quay video khuôn mặt trước khi tiếp tục.'; return; }
@@ -412,7 +503,7 @@ $('submitBtn').addEventListener('click', async () => {
   ['fullName','dob','phone','lineId','address','visa','job','income','purpose'].forEach(id => data.append(id, $(id).value));
   data.append('cardFront', $('cardFront').files[0]);
   data.append('cardBack', $('cardBack').files[0]);
-  data.append('faceVideo', faceBlob, 'face-video.webm');
+  data.append('faceVideo', faceBlob, faceBlob.type.includes('mp4') ? 'face-video.mp4' : 'face-video.webm');
   $('submitBtn').disabled = true; $('submitError').textContent = 'Đang gửi hồ sơ...';
   try{
     const res = await fetch(API_ENDPOINT, {method:'POST', body:data});
